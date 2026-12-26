@@ -1,11 +1,342 @@
-<html>
-  <body>
-  <pre>
-    👋 Hi there! I’m @rajeshwardongare
-    👀 I’m interested in developing web softwares
-    🌱 I’m currently learning Java, Spring Framework, hazelcast, React, AngularJS, HTML5, JavaScript, GCP, Azure, AWS, cassandra, python, AI/ML
-    💞️ I’m looking to collaborate on ... above tech ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    📫 How to reach me ... <a href="mailto:rajeshwardongare@gmail.com">email me here!</a>
-  </pre>
-  </body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rajeshwar Dongare — Senior Software Engineer</title>
+<meta name="description" content="Resume of Rajeshwar Dongare — Senior Associate at MSCI, 15+ years in financial services, cloud, and web technologies.">
+<style>
+  :root{
+    --ink:#1c2733;
+    --muted:#5b6b7b;
+    --accent:#0e7490;      /* teal */
+    --accent-soft:#e0f2f7;
+    --gold:#b45309;
+    --bg:#f4f6f8;
+    --card:#ffffff;
+    --line:#e3e8ee;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.55;
+  }
+  .page{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+
+  /* ---------- header ---------- */
+  header{
+    background:linear-gradient(135deg,#0f2b3c 0%,#134e5e 60%,#0e7490 100%);
+    color:#fff;border-radius:16px;padding:36px 32px;margin-bottom:28px;
+    position:relative;overflow:hidden;
+  }
+  header::after{
+    content:"</>";position:absolute;right:24px;bottom:-18px;
+    font-size:110px;font-weight:800;color:rgba(255,255,255,.07);letter-spacing:-4px;
+  }
+  .name{font-size:34px;font-weight:800;letter-spacing:.5px}
+  .title{font-size:17px;color:#a5f3fc;margin-top:4px;font-weight:600}
+  .summary{margin-top:14px;max-width:640px;color:#dbeafe;font-size:15px}
+  .contact{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
+  .contact a,.contact span{
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+    color:#fff;text-decoration:none;font-size:13px;padding:6px 14px;border-radius:999px;
+    transition:background .15s;
+  }
+  .contact a:hover{background:rgba(255,255,255,.25)}
+
+  /* ---------- layout ---------- */
+  .grid{display:grid;grid-template-columns:1fr 300px;gap:24px}
+  @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+  section{margin-bottom:28px}
+  h2{
+    font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);
+    border-bottom:2px solid var(--accent-soft);padding-bottom:6px;margin-bottom:16px;font-weight:800;
+  }
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+
+  /* ---------- experience ---------- */
+  .job{position:relative;padding-left:22px;margin-bottom:22px}
+  .job:last-child{margin-bottom:0}
+  .job::before{
+    content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;
+    background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+  }
+  .job::after{
+    content:"";position:absolute;left:4px;top:22px;bottom:-16px;width:2px;background:var(--line);
+  }
+  .job:last-child::after{display:none}
+  .job h3{font-size:16px}
+  .job .org{color:var(--accent);font-weight:700}
+  .job .meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
+  .job ul{padding-left:18px;font-size:14px;color:#334155}
+  .job li{margin-bottom:5px}
+  .proj{font-weight:700;color:var(--ink)}
+
+  /* ---------- skills ---------- */
+  .skillgroup{margin-bottom:14px}
+  .skillgroup:last-child{margin-bottom:0}
+  .skillgroup h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{
+    background:var(--accent-soft);color:#155e75;border:1px solid #bae6f0;
+    font-size:12.5px;padding:3px 10px;border-radius:999px;font-weight:600;
+  }
+  .chip.warm{background:#fef3e2;color:#92400e;border-color:#fde3b8}
+
+  /* ---------- lists ---------- */
+  .plain{list-style:none;font-size:14px}
+  .plain li{margin-bottom:10px;padding-left:24px;position:relative}
+  .plain li::before{content:"✦";position:absolute;left:0;color:var(--accent)}
+  .award li::before{content:"🏆"}
+  .cert li::before{content:"📜"}
+  .small{font-size:12.5px;color:var(--muted)}
+
+  /* ---------- projects ---------- */
+  .projcard{display:flex;gap:14px;align-items:flex-start}
+  .projcard .emoji{font-size:30px}
+  .projcard p{font-size:13.5px;color:#334155}
+
+  footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+
+  /* ---------- dark mode (automatic) ---------- */
+  @media (prefers-color-scheme: dark){
+    :root{
+      --ink:#e6edf4;
+      --muted:#94a5b6;
+      --accent:#5eead4;
+      --accent-soft:#123a44;
+      --gold:#fbbf77;
+      --bg:#0c131d;
+      --card:#141d2a;
+      --line:#25313f;
+    }
+    body{color-scheme:dark}
+    header{background:linear-gradient(135deg,#0a1f2d 0%,#0f3a49 60%,#115e6f 100%)}
+    .job ul{color:#c4cfdb}
+    .projcard p{color:#c4cfdb}
+    .chip{background:#12333d;color:#7dd3fc;border-color:#1e4a58}
+    .chip.warm{background:#3a2a12;color:#fbbf77;border-color:#5a421e}
+    .contact a,.contact span{background:rgba(255,255,255,.08)}
+  }
+
+  /* ---------- print (always light, even on dark-mode OS) ---------- */
+  @media print{
+    :root{
+      --ink:#1c2733;--muted:#5b6b7b;--accent:#0e7490;--accent-soft:#e0f2f7;
+      --bg:#ffffff;--card:#ffffff;--line:#e3e8ee;
+    }
+    body{background:#fff;color-scheme:light}
+    .page{max-width:none;padding:0}
+    header{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .card{border:none;padding:0}
+    .grid{grid-template-columns:1fr 260px}
+    a{color:inherit;text-decoration:none}
+    section{break-inside:avoid}
+    .chip{background:#e0f2f7;color:#155e75;border-color:#bae6f0}
+    .chip.warm{background:#fef3e2;color:#92400e;border-color:#fde3b8}
+    .job ul,.projcard p{color:#334155}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="name">Rajeshwar Dongare</div>
+    <div class="title">Senior Associate @ MSCI · Software Engineer</div>
+    <p class="summary">
+      15+ years building software across financial services, cloud platforms, and the web —
+      from microservices architecture and cloud adaptation (GCP, Azure) to full-stack delivery
+      with Java/Spring, AngularJS, and React. Currently working on AI tooling (MCP) that serves
+      agentic AI responses, and high-volume data processing for index creation, storage &amp; distribution.
+    </p>
+    <div class="contact">
+      <a href="mailto:rajeshwardongare@gmail.com">✉️ rajeshwardongare@gmail.com</a>
+      <span>🌏 India</span>
+      <a href="https://github.com/rajeshwardongare">🐙 github.com/rajeshwardongare</a>
+    </div>
+  </header>
+
+  <div class="grid">
+    <!-- ================= MAIN COLUMN ================= -->
+    <div>
+      <section>
+        <h2>Work Experience</h2>
+        <div class="card">
+
+          <div class="job">
+            <h3><span class="org">MSCI</span> — Senior Associate</h3>
+            <div class="meta">Apr 2022 – Present</div>
+            <ul>
+              <li>Designed and migrated microservices/apps to be <b>cloud-agnostic</b> across Azure Cloud Platform and the internal cloud platform.</li>
+              <li>Helped the team automate and improve delivery to production; own identification of NFRs and meeting their SLAs.</li>
+              <li>Building business projects for <b>index creation, storage and distribution</b> at large data volumes.</li>
+              <li>Working on a technical project involving <b>AI</b>, providing data via <b>MCP tools</b> created to serve agentic AI responses.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3><span class="org">HSBC</span> — Senior Consultant Specialist / Enterprise Engineer</h3>
+            <div class="meta">Mar 2019 – Apr 2022 · Multi-year cloud &amp; data program</div>
+            <ul>
+              <li>Defined <b>microservices-based architecture</b> around feed management for transaction &amp; position processing and querying.</li>
+              <li>Designed cloud-agnostic microservices structure for <b>Google Cloud Platform</b> and the internal cloud platform.</li>
+              <li>Helped the team adapt <b>SAFe</b> and improve delivering.</li>
+              <li><span class="proj">Post Trade Data Warehouse Platform</span> — component manager for Cash &amp; Position Keeping and Exception Handler; problem analysis and performance improvement; NFRs &amp; SLAs (performance, scalability, recovery, redundancy); enhanced <b>CI/CD</b> to cut build &amp; deployment timelines; built monitoring dashboards for production support.</li>
+              <li><span class="proj">QFII/RQFII</span> — microservices architecture for data flow enabling foreign institutional investors to invest in China, with <b>SWIFT</b> flow integration.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3><span class="org">HSBC</span> — Consultant Specialist</h3>
+            <div class="meta">Oct 2016 – Mar 2019</div>
+            <ul>
+              <li><span class="proj">FRAM Engine</span> — migrated a FLEX GUI product to <b>AngularJS</b>; added analytics features; designed a stress matrix for margin calculation across market sectors; designed microservice architecture to split from a monolith and reduce time-to-production.</li>
+              <li><span class="proj">CRM application (React UI)</span> — designed the CI/CD process and enabled multiple teams; improved performance and insights; created analytics dashboards for application usage.</li>
+              <li><span class="proj">R&amp;D POC</span> — cloud vs on-premise infrastructure cost analysis using Python, BigQuery and AngularJS.</li>
+              <li>Built a tool automating the daily reconciliation process for Operations &amp; Business.</li>
+              <li>🏆 <b>Winner — HSBC GBM Global Hackathon 2019.</b></li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3><span class="org">FIS (a.k.a. SunGard)</span> — Senior Engineer</h3>
+            <div class="meta">Sep 2013 – Oct 2016 · Real-time trading</div>
+            <ul>
+              <li>Designed and developed a <b>next-generation pluggable components</b> framework (AngularJS, HTML5, Spring MVC, Java) — stock tickers, watchlists, stock charts for client sites.</li>
+              <li>Built <b>Component Studio</b> — drag-and-drop on-the-fly component creation (e.g., stock charts); provided a live demo-able version.</li>
+              <li>Delivered business requirements &amp; improvements using Struts/Spring, Hibernate and MySQL.</li>
+              <li>Participated in the organization-level <b>Codeathon Global Coders Cup</b>.</li>
+            </ul>
+          </div>
+
+          <div class="job">
+            <h3><span class="org">Capgemini</span> — Associate Consultant / Sr. Software Engineer / Software Engineer</h3>
+            <div class="meta">Mar 2011 – Sep 2013 · Financial services client</div>
+            <ul>
+              <li>Contributed to <b>4 applications brought to PCI compliance</b>, re-designed with HTML5 layouts.</li>
+              <li>R&amp;D prototype as baseline for Flex chart migration to <b>HighCharts</b>.</li>
+              <li>Packed common functionality (login, logout, password/ID recovery, email) into a shared module to boost productivity.</li>
+              <li><b>Client Relationship Management</b> — user boarding &amp; authorization using Struts, LDAP, Spring; single sign-on integration between two applications.</li>
+              <li>Migrated a declining <b>ColdFusion application to J2EE</b> (Java, Spring, Hibernate).</li>
+              <li>POC: PDF compare tool to improve testing efficiency for bulk reports.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <section>
+        <h2>Education &amp; Other Experience</h2>
+        <div class="card">
+          <div class="job">
+            <h3>Assistant Professor — Rajarshi Shahu Mahavidyalaya, Latur</h3>
+            <div class="meta">Jul 2009 – Apr 2010</div>
+            <ul>
+              <li>Taught Computer Applications with practical examples and projects.</li>
+              <li>Introduced <b>C#.Net</b> for the Master in Computer Applications program — self-learned and built teaching material for staff.</li>
+            </ul>
+          </div>
+          <div class="job">
+            <h3>Bachelor of Engineering in Computer Science</h3>
+            <div class="meta">Swami Ramanand Teerth Marathwada University, Nanded · 2009</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= SIDE COLUMN ================= -->
+    <div>
+      <section>
+        <h2>Skills</h2>
+        <div class="card">
+          <div class="skillgroup">
+            <h4>Core</h4>
+            <div class="chips">
+              <span class="chip">Java</span><span class="chip">Spring MVC</span>
+              <span class="chip">Microservices</span><span class="chip">AngularJS</span>
+              <span class="chip">ReactJS</span><span class="chip">RequireJS</span>
+              <span class="chip">HTML5</span><span class="chip">Maven</span>
+              <span class="chip">J2EE / Tomcat</span><span class="chip">PL/SQL</span>
+              <span class="chip">Oracle</span><span class="chip">PostgreSQL</span>
+              <span class="chip">JUnit</span>
+            </div>
+          </div>
+          <div class="skillgroup">
+            <h4>Cloud &amp; DevOps</h4>
+            <div class="chips">
+              <span class="chip warm">GCP</span><span class="chip warm">Azure DevOps</span>
+              <span class="chip warm">AWS</span><span class="chip warm">Terraform</span>
+              <span class="chip warm">Ansible</span><span class="chip warm">Vagrant</span>
+              <span class="chip warm">Docker</span><span class="chip warm">BigQuery</span>
+              <span class="chip warm">CI/CD</span>
+            </div>
+          </div>
+          <div class="skillgroup">
+            <h4>Data &amp; Middleware</h4>
+            <div class="chips">
+              <span class="chip">Cassandra</span><span class="chip">Ignite</span>
+              <span class="chip">Hazelcast</span><span class="chip">MongoDB</span>
+              <span class="chip">MySQL</span><span class="chip">Hibernate</span>
+              <span class="chip">JMS</span><span class="chip">Python</span>
+            </div>
+          </div>
+          <div class="skillgroup">
+            <h4>Also</h4>
+            <div class="chips">
+              <span class="chip">Struts</span><span class="chip">JBOSS</span>
+              <span class="chip">IBM WebSphere</span><span class="chip">jQuery</span>
+              <span class="chip">Guava</span><span class="chip">TestNG</span>
+              <span class="chip">Cucumber</span><span class="chip">IntelliJ / Eclipse</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2>Certifications</h2>
+        <div class="card">
+          <ul class="plain cert">
+            <li>Google Cloud Certified Professional Cloud Architect</li>
+            <li>Sun Certified Java Developer 6.0</li>
+            <li>Sun Certified Web Component Developer</li>
+            <li>IBM LOT-959</li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Awards</h2>
+        <div class="card">
+          <ul class="plain award">
+            <li>MSCI Star Award Winner — <span class="small">Jan 2024</span></li>
+            <li>HSBC Star Performer Award — <span class="small">Q1 2021</span></li>
+            <li>HSBC Enterprise Engineer Programmer — <span class="small">2020</span></li>
+            <li>HSBC Pat on Back Award — <span class="small">2019</span></li>
+            <li>HSBC GBM Global Hackathon Winner — <span class="small">2019</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section>
+        <h2>Side Project</h2>
+        <div class="card projcard">
+          <div class="emoji">🎮</div>
+          <div>
+            <b>36 Offline Browser Games</b>
+            <p>Single-file HTML5 games with zero network dependencies — Canvas, Web Audio,
+            localStorage, seeded dailies. Built as a study of vanilla JS game loops and physics.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    References available on request · Built as a single HTML file — no frameworks, no network calls.
+  </footer>
+</div>
+</body>
 </html>
