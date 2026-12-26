@@ -5,45 +5,115 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rajeshwar Dongare — Senior Software Engineer</title>
 <meta name="description" content="Resume of Rajeshwar Dongare — Senior Associate at MSCI, 15+ years in financial services, cloud, and web technologies.">
+<!-- Skill logos: devicon via CDN. If offline the link fails silently and chips fall back to text-only. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@2.18.0/devicon.min.css">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root{
     --ink:#1c2733;
     --muted:#5b6b7b;
-    --accent:#0e7490;      /* teal */
+    --accent:#0e7490;
+    --accent2:#2563eb;
     --accent-soft:#e0f2f7;
+    --chip-ink:#155e75;
+    --warm-bg:#fef3e2;--warm-ink:#92400e;--warm-line:#fde3b8;
     --gold:#b45309;
-    --bg:#f4f6f8;
+    --bg:#eef2f6;
     --card:#ffffff;
     --line:#e3e8ee;
+    --shadow:0 1px 3px rgba(15,43,60,.07),0 10px 28px rgba(15,43,60,.07);
+    --shadow-lift:0 4px 10px rgba(15,43,60,.10),0 16px 40px rgba(15,43,60,.12);
+    --grad:linear-gradient(135deg,#0e7490,#2563eb);
+    --orb1:rgba(14,116,144,.10);
+    --orb2:rgba(37,99,235,.08);
+  }
+  :root[data-theme="dark"]{
+    --ink:#e6edf4;
+    --muted:#94a5b6;
+    --accent:#5eead4;
+    --accent2:#67e8f9;
+    --accent-soft:#123a44;
+    --chip-ink:#7dd3fc;
+    --warm-bg:#3a2a12;--warm-ink:#fbbf77;--warm-line:#5a421e;
+    --gold:#fbbf77;
+    --bg:#0b1220;
+    --card:#131d2b;
+    --line:#243140;
+    --shadow:0 1px 3px rgba(0,0,0,.45),0 10px 30px rgba(0,0,0,.35);
+    --shadow-lift:0 6px 14px rgba(0,0,0,.5),0 18px 44px rgba(0,0,0,.45);
+    --grad:linear-gradient(135deg,#2dd4bf,#38bdf8);
+    --orb1:rgba(45,212,191,.07);
+    --orb2:rgba(56,189,248,.06);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     background:var(--bg);color:var(--ink);line-height:1.55;
+    transition:background .3s ease,color .3s ease;
   }
-  .page{max-width:900px;margin:0 auto;padding:24px 16px 64px}
+  /* decorative background orbs */
+  body::before,body::after{
+    content:"";position:fixed;border-radius:50%;pointer-events:none;z-index:0;
+    filter:blur(60px);
+  }
+  body::before{width:420px;height:420px;background:var(--orb1);top:-120px;right:-100px}
+  body::after{width:380px;height:380px;background:var(--orb2);bottom:-140px;left:-120px}
+  .page{max-width:940px;margin:0 auto;padding:24px 16px 56px;position:relative;z-index:1}
+
+  /* ---------- theme toggle ---------- */
+  #theme-toggle{
+    position:fixed;top:16px;right:16px;z-index:10;
+    width:46px;height:46px;border-radius:50%;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+    font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;
+    transition:transform .15s ease,box-shadow .15s ease,background .3s ease;
+  }
+  #theme-toggle:hover{transform:scale(1.08);box-shadow:var(--shadow-lift)}
+  #theme-toggle:active{transform:scale(.95)}
 
   /* ---------- header ---------- */
   header{
-    background:linear-gradient(135deg,#0f2b3c 0%,#134e5e 60%,#0e7490 100%);
-    color:#fff;border-radius:16px;padding:36px 32px;margin-bottom:28px;
-    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,#0f2b3c 0%,#134e5e 55%,#0e7490 100%);
+    color:#fff;border-radius:20px;padding:40px 36px;margin-bottom:28px;
+    position:relative;overflow:hidden;box-shadow:var(--shadow-lift);
+  }
+  header::before{ /* decorative ring */
+    content:"";position:absolute;width:260px;height:260px;border-radius:50%;
+    border:36px solid rgba(255,255,255,.05);top:-90px;right:-70px;
   }
   header::after{
-    content:"</>";position:absolute;right:24px;bottom:-18px;
+    content:"</>";position:absolute;right:26px;bottom:-22px;
     font-size:110px;font-weight:800;color:rgba(255,255,255,.07);letter-spacing:-4px;
   }
-  .name{font-size:34px;font-weight:800;letter-spacing:.5px}
-  .title{font-size:17px;color:#a5f3fc;margin-top:4px;font-weight:600}
-  .summary{margin-top:14px;max-width:640px;color:#dbeafe;font-size:15px}
+  .idrow{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .avatar{
+    width:78px;height:78px;border-radius:50%;flex-shrink:0;
+    background:linear-gradient(135deg,#2dd4bf,#38bdf8);
+    display:flex;align-items:center;justify-content:center;
+    font-size:28px;font-weight:800;color:#083344;letter-spacing:1px;
+    box-shadow:0 0 0 5px rgba(255,255,255,.15),0 8px 20px rgba(0,0,0,.3);
+  }
+  .name{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:.5px;line-height:1.15}
+  .title{font-size:16px;color:#a5f3fc;margin-top:4px;font-weight:600}
+  .summary{margin-top:16px;max-width:680px;color:#dbeafe;font-size:15px}
   .contact{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px}
   .contact a,.contact span{
     background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
     color:#fff;text-decoration:none;font-size:13px;padding:6px 14px;border-radius:999px;
-    transition:background .15s;
+    transition:background .15s,transform .15s;backdrop-filter:blur(4px);
   }
-  .contact a:hover{background:rgba(255,255,255,.25)}
+  .contact a:hover{background:rgba(255,255,255,.25);transform:translateY(-1px)}
+  .stats{
+    margin-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;position:relative;z-index:1;
+  }
+  @media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);
+    border-radius:12px;padding:12px 14px;text-align:center;backdrop-filter:blur(4px);
+  }
+  .stat b{display:block;font-size:22px;color:#a5f3fc}
+  .stat span{font-size:12px;color:#cbd5e1}
 
   /* ---------- layout ---------- */
   .grid{display:grid;grid-template-columns:1fr 300px;gap:24px}
@@ -52,42 +122,139 @@
   section{margin-bottom:28px}
   h2{
     font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--accent);
-    border-bottom:2px solid var(--accent-soft);padding-bottom:6px;margin-bottom:16px;font-weight:800;
+    padding-bottom:8px;margin-bottom:16px;font-weight:800;position:relative;
   }
-  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+  h2::after{
+    content:"";position:absolute;left:0;bottom:0;width:52px;height:3px;
+    background:var(--grad);border-radius:2px;
+  }
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;
+    box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,background .3s ease,border-color .3s ease;
+  }
+  .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
 
   /* ---------- experience ---------- */
-  .job{position:relative;padding-left:22px;margin-bottom:22px}
+  .job{position:relative;padding-left:24px;margin-bottom:24px}
   .job:last-child{margin-bottom:0}
   .job::before{
     content:"";position:absolute;left:0;top:7px;width:10px;height:10px;border-radius:50%;
-    background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft);
+    background:var(--grad);box-shadow:0 0 0 4px var(--accent-soft);
   }
   .job::after{
-    content:"";position:absolute;left:4px;top:22px;bottom:-16px;width:2px;background:var(--line);
+    content:"";position:absolute;left:4px;top:22px;bottom:-18px;width:2px;
+    background:linear-gradient(var(--accent-soft),var(--line));
   }
   .job:last-child::after{display:none}
   .job h3{font-size:16px}
   .job .org{color:var(--accent);font-weight:700}
   .job .meta{font-size:13px;color:var(--muted);margin:2px 0 8px}
   .job ul{padding-left:18px;font-size:14px;color:#334155}
+  :root[data-theme="dark"] .job ul{color:#c4cfdb}
   .job li{margin-bottom:5px}
+  .job li::marker{color:var(--accent)}
   .proj{font-weight:700;color:var(--ink)}
 
+  /* ---------- work timeline ---------- */
+  .timeline{position:relative}
+  .timeline::before{
+    content:"";position:absolute;left:17px;top:8px;bottom:8px;width:6px;
+    background-image:radial-gradient(circle,var(--line) 2px,transparent 2px);
+    background-size:6px 12px;
+    background-position:center top;
+    background-repeat:repeat-y;
+  }
+  .tl-fill{
+    position:absolute;left:17px;top:8px;width:6px;height:0;
+    background:linear-gradient(180deg,var(--accent),var(--accent2));
+    -webkit-mask-image:radial-gradient(circle,#000 2px,transparent 2px);
+    mask-image:radial-gradient(circle,#000 2px,transparent 2px);
+    -webkit-mask-size:6px 12px;
+    mask-size:6px 12px;
+    -webkit-mask-repeat:repeat-y;
+    mask-repeat:repeat-y;
+  }
+  .tl-item{position:relative;padding-left:58px;margin-bottom:20px}
+  .tl-item:last-child{margin-bottom:0}
+  .tl-badge{
+    position:absolute;left:0;top:2px;width:40px;height:40px;border-radius:12px;
+    background:#fff;border:1px solid var(--line);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:800;letter-spacing:.5px;overflow:hidden;
+    box-shadow:0 0 0 4px var(--bg),var(--shadow);
+  }
+  .tl-badge img{width:28px;height:28px;object-fit:contain}
+  .tl-item.current .tl-badge{border-color:var(--accent2)}
+  a.tl-badge{text-decoration:none;transition:transform .15s ease}
+  a.tl-badge:hover{transform:scale(1.1)}
+  .tl-badge svg{width:22px;height:22px}
+  /* milestone animation — hidden states only apply when JS is running */
+  .js .tl-item .tl-badge{opacity:0;transform:scale(0);
+    transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s ease}
+  .js .tl-item.active .tl-badge{opacity:1;transform:scale(1)}
+  .js .tl-item.active a.tl-badge:hover{transform:scale(1.12)}
+  .js .tl-item .tl-card{opacity:0;transform:translateX(14px);
+    transition:opacity .45s ease,transform .45s ease,box-shadow .2s ease,background .3s ease,border-color .3s ease}
+  .js .tl-item.active .tl-card{opacity:1;transform:none}
+  .js .tl-item.active .tl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .tl-item.current .tl-badge::after{
+    content:"";position:absolute;inset:-2px;border-radius:12px;
+    border:2px solid var(--accent2);animation:pulse 2s ease-out infinite;
+  }
+  @keyframes pulse{
+    0%{transform:scale(1);opacity:.8}
+    100%{transform:scale(1.45);opacity:0}
+  }
+  .tl-card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 20px;box-shadow:var(--shadow);
+    transition:transform .2s ease,box-shadow .2s ease,background .3s ease,border-color .3s ease;
+  }
+  .tl-card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift)}
+  .tl-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .tl-head h3{font-size:16px}
+  .tl-date{
+    font-size:11.5px;color:var(--accent);background:var(--accent-soft);
+    padding:3px 10px;border-radius:999px;font-weight:700;white-space:nowrap;
+  }
+  .tl-org{font-size:13px;color:var(--muted);margin:3px 0 8px;font-weight:600}
+  .tl-org b{color:var(--accent)}
+  .tl-card ul{padding-left:18px;font-size:14px;color:#334155}
+  :root[data-theme="dark"] .tl-card ul{color:#c4cfdb}
+  .tl-card li{margin-bottom:5px}
+  .tl-card li::marker{color:var(--accent)}
+  @media(max-width:640px){
+    .tl-item{padding-left:48px}
+    .tl-badge{width:34px;height:34px;font-size:9px;border-radius:10px}
+    .tl-badge img{width:23px;height:23px}
+    .timeline::before{left:14px}
+    .tl-fill{left:14px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .tl-item.current .tl-badge::after{animation:none;opacity:0}
+    .js .tl-item .tl-badge,.js .tl-item .tl-card{opacity:1;transform:none}
+  }
+
   /* ---------- skills ---------- */
-  .skillgroup{margin-bottom:14px}
+  .skillgroup{margin-bottom:16px}
   .skillgroup:last-child{margin-bottom:0}
   .skillgroup h4{font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:8px}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{
-    background:var(--accent-soft);color:#155e75;border:1px solid #bae6f0;
-    font-size:12.5px;padding:3px 10px;border-radius:999px;font-weight:600;
+    background:var(--accent-soft);color:var(--chip-ink);border:1px solid transparent;
+    font-size:12.5px;padding:3px 11px;border-radius:999px;font-weight:600;
+    transition:transform .12s ease,box-shadow .12s ease;cursor:default;
   }
-  .chip.warm{background:#fef3e2;color:#92400e;border-color:#fde3b8}
+  .chip:hover{transform:translateY(-2px);box-shadow:0 4px 10px rgba(14,116,144,.18)}
+  .chip.warm{background:var(--warm-bg);color:var(--warm-ink)}
+  .chip.warm:hover{box-shadow:0 4px 10px rgba(180,83,9,.18)}
+  .chip i{font-size:15px;margin-right:6px;vertical-align:-2px}
+  .chip svg{width:14px;height:14px;margin-right:6px;vertical-align:-2px}
 
   /* ---------- lists ---------- */
   .plain{list-style:none;font-size:14px}
-  .plain li{margin-bottom:10px;padding-left:24px;position:relative}
+  .plain li{margin-bottom:10px;padding-left:26px;position:relative}
   .plain li::before{content:"✦";position:absolute;left:0;color:var(--accent)}
   .award li::before{content:"🏆"}
   .cert li::before{content:"📜"}
@@ -95,57 +262,66 @@
 
   /* ---------- projects ---------- */
   .projcard{display:flex;gap:14px;align-items:flex-start}
-  .projcard .emoji{font-size:30px}
-  .projcard p{font-size:13.5px;color:#334155}
+  .projcard .emoji{font-size:32px}
+  .projcard p{font-size:13.5px;color:#334155;margin-top:4px}
+  :root[data-theme="dark"] .projcard p{color:#c4cfdb}
 
   footer{text-align:center;font-size:12.5px;color:var(--muted);margin-top:8px}
+  footer .heart{color:#e11d48}
 
-  /* ---------- dark mode (automatic) ---------- */
-  @media (prefers-color-scheme: dark){
-    :root{
-      --ink:#e6edf4;
-      --muted:#94a5b6;
-      --accent:#5eead4;
-      --accent-soft:#123a44;
-      --gold:#fbbf77;
-      --bg:#0c131d;
-      --card:#141d2a;
-      --line:#25313f;
-    }
-    body{color-scheme:dark}
-    header{background:linear-gradient(135deg,#0a1f2d 0%,#0f3a49 60%,#115e6f 100%)}
-    .job ul{color:#c4cfdb}
-    .projcard p{color:#c4cfdb}
-    .chip{background:#12333d;color:#7dd3fc;border-color:#1e4a58}
-    .chip.warm{background:#3a2a12;color:#fbbf77;border-color:#5a421e}
-    .contact a,.contact span{background:rgba(255,255,255,.08)}
+  /* ---------- reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+  .reveal.visible{opacity:1;transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+    *{transition:none !important}
   }
 
-  /* ---------- print (always light, even on dark-mode OS) ---------- */
+  /* ---------- print (always light) ---------- */
   @media print{
-    :root{
-      --ink:#1c2733;--muted:#5b6b7b;--accent:#0e7490;--accent-soft:#e0f2f7;
+    :root,:root[data-theme="dark"]{
+      --ink:#1c2733;--muted:#5b6b7b;--accent:#0e7490;--accent2:#2563eb;
+      --accent-soft:#e0f2f7;--chip-ink:#155e75;
+      --warm-bg:#fef3e2;--warm-ink:#92400e;--warm-line:#fde3b8;
       --bg:#ffffff;--card:#ffffff;--line:#e3e8ee;
+      --shadow:none;--shadow-lift:none;
     }
     body{background:#fff;color-scheme:light}
+    body::before,body::after{display:none}
+    #theme-toggle{display:none}
+    .reveal{opacity:1;transform:none}
     .page{max-width:none;padding:0}
     header{border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    .card{border:none;padding:0}
+    .card{border:none;padding:0;box-shadow:none}
+    .card:hover{transform:none}
     .grid{grid-template-columns:1fr 260px}
     a{color:inherit;text-decoration:none}
     section{break-inside:avoid}
-    .chip{background:#e0f2f7;color:#155e75;border-color:#bae6f0}
-    .chip.warm{background:#fef3e2;color:#92400e;border-color:#fde3b8}
     .job ul,.projcard p{color:#334155}
+    .tl-card{border:none;padding:0;box-shadow:none}
+    .tl-card:hover{transform:none}
+    .tl-item.current .tl-badge::after{display:none}
+    .tl-fill{display:none}
+    .timeline::before{background-image:radial-gradient(circle,var(--accent) 2px,transparent 2px)}
+    .js .tl-item .tl-badge,.js .tl-item .tl-card{opacity:1;transform:none}
   }
 </style>
 </head>
 <body>
+
+<button id="theme-toggle" type="button" aria-label="Toggle theme">🌗</button>
+
 <div class="page">
 
-  <header>
-    <div class="name">Rajeshwar Dongare</div>
-    <div class="title">Senior Associate @ MSCI · Software Engineer</div>
+  <header class="reveal">
+    <div class="idrow">
+      <div class="avatar" aria-hidden="true">RD</div>
+      <div>
+        <div class="name">Rajeshwar Dongare</div>
+        <div class="title">Senior Associate @ MSCI · Software Engineer</div>
+      </div>
+    </div>
     <p class="summary">
       15+ years building software across financial services, cloud platforms, and the web —
       from microservices architecture and cloud adaptation (GCP, Azure) to full-stack delivery
@@ -157,78 +333,115 @@
       <span>🌏 India</span>
       <a href="https://github.com/rajeshwardongare">🐙 github.com/rajeshwardongare</a>
     </div>
+    <div class="stats">
+      <div class="stat"><b>15+</b><span>Years experience</span></div>
+      <div class="stat"><b>4</b><span>Companies</span></div>
+      <div class="stat"><b>5</b><span>Awards</span></div>
+      <div class="stat"><b>4</b><span>Certifications</span></div>
+    </div>
   </header>
 
   <div class="grid">
     <!-- ================= MAIN COLUMN ================= -->
     <div>
-      <section>
+      <section class="reveal">
         <h2>Work Experience</h2>
-        <div class="card">
+        <div class="timeline">
+          <div class="tl-fill" id="tl-fill" aria-hidden="true"></div>
 
-          <div class="job">
-            <h3><span class="org">MSCI</span> — Senior Associate</h3>
-            <div class="meta">Apr 2022 – Present</div>
-            <ul>
-              <li>Designed and migrated microservices/apps to be <b>cloud-agnostic</b> across Azure Cloud Platform and the internal cloud platform.</li>
-              <li>Helped the team automate and improve delivery to production; own identification of NFRs and meeting their SLAs.</li>
-              <li>Building business projects for <b>index creation, storage and distribution</b> at large data volumes.</li>
-              <li>Working on a technical project involving <b>AI</b>, providing data via <b>MCP tools</b> created to serve agentic AI responses.</li>
-            </ul>
+          <div class="tl-item current">
+            <a class="tl-badge" href="https://www.msci.com" target="_blank" rel="noopener" aria-label="MSCI website (opens in new tab)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAJ1BMVEVHcEwkPZEjO5AqQpMmPpIySZckPJFDV546UJwtRJUrQpRfcbIhOo+OsgV/AAAADHRSTlMA2PNJpjK7Cx6LZwWQNMZrAAAKtklEQVR4nMWbiYLcKA5AzWGbw///vStuocNTXZ1kyaQzXS7jhxBCBz6Or9odwumgxQQ/zjOE+7t+vmrBRX8Za5/ZrDGXjy7//WffZ/LGPtaWB8ZkytOvFDuQvWL6i6LIt4vwRHv5dLan+KewPK7+Es5Y2IDnXAx/UiYhQvcmutl9jo9Jj3HWpvkdEFARRGrfSd7H8Lun5uDSWXp2VxEw7u32zxXOxxzOPgnfcnqQU3T3WSfoSb+aE1dkHjNMto3n3pN/TDgKwOGejaDgwuRcpmvofu1nLdROYJqvFPb5hPEbEE0FOPAs1JaPM65Fcn4PEHsXkWlTHf8AoLNQ2zUB4vcAvi9zRz6/Yx3/BMggA/odMwH89wBdApYIserfgQAKAZXBn5CA66O49gko66+vhwEg6EGcAFQ2n7Yi52p5/K7+a/wYAGh3gjDnwHxlo3O4Hh8O+EnVy8/xbwBFE7exnm0SPKzh+AUBmJF418ftEpz6xwAOqokBHn25u5D4nxjEM8GWUmxs+SUTACx/CpBPqom+/75B/+fzy9wZ2++gABHJnwJwGQyAY4zng9Z1Z6y8HYCMnwFQTZwAdZF8tik4u62dHcDv4+cAx2n3708cEOxnipD2LQQDdPv/CrDPAgKAmz/blk67WV8EwOQvAhxYExcA9GPMJyYp3231GqYDOVL5ywBYBhOg3HzChQ/WAugrLIHroatAGr8MANM9NHEA5HbzBwQZegR/+8xD3SYA0z8dIE9N7AB52AEY3X/YxGD6yIfB6wCC/ukAdTW6BZCXHYqPf12MoABj+vqUN4Asyl8HGKuxAmQsPP+yFO4iorV3gwzKQwuAqH+vAF0Ty+PyZofBzolqkF1Rfr8JqN6ZQSay/r0DNE0sAPvNoB8GIjn29WQlDxYIwM2/Lm38bwB1FgCACS+WuIruz+fwHfaR3t2rUZ//BlBkYB7DhNf69NTHn/5bjXl7O9NwaZQGXzDny8W6qZAvGC7rYf2aDcZN/JB8Q79mpXtFT/VeLrS5cBufX2qDCOjlYnk+/dAKAHlNQTru1XLfma5wK63ogHIp377v69vH4dr8jd7cFMD2ee/ixZ96UcJivMAZNDRiaTFrZF9uXIl8eoHOeHkb+A+Aav9gGQbiK4O7HQGMBitNDXfYth2AJdQNoQ6Q+82prEbqBmTYckiH4TIlEYDNQ7N/bS9QvVoNoNv/aooDJ9hsfm2OB3Aeb0aaDBSAYf/b1iPI4LB2788/++952P+xHSsykAHm5tH3Pk6Q0271b0EriUMiy0B2SKbWjs03MHfwtNfOQzTVU5cs3yKBBICkNV0ykMEuQND6gH/b+0b77+aUco9OACjwY6dZTinTRIfzFqfdkxho4SO3XNJEDrBpyxaYkMgVr8S0eSmb/4EDk8w1kQHszgt2wKgM/JLnfVl0YXPhSGjGZEAB9pt3D5AQoHUQ8HQQ/5cEp1QGBIA6z7sLehp8MTxzHeA1Sf0/Hp5vmrgDYP0TAHYZgLc5O119ZrrxUACiiXuCgukIdcK31bg0by7CzP1fCkCeggEE55lFAeFaMljm3/o8b6ALjQHsmogAbmHX5mFIWDI4x3PPQSJ1wQEy1sQFkKXgTYiDlibepitMsiv+ZYGbIIGqiTRRyfRPA4Dn9udl34fbdZDpnw6wNHEAKLulGAlOTfTjwbagK/GXCLA0sQNowZscig5N7Fsg7ESHNn4NYPpIDUDeKVWAron5bFeDudoQ5KhVAegyrwB68KoF4+ABntMLCcbL+vcK0GziCT9cEPXvFSA3TWxbQIC9WHe8dYCiB9XFN3rcoKcjaiqmjRrsgR7/vwAUY/483JtfrYYgSs89HrUpA4DV5N8GoQGsgoBck+lBmFfSUmnAl/jPSKHliCXViyt41mNT9eK429fksFX/1C7UK6hZ9h++pndwFQCbtCSDcxDGKVdWUUi+P75dnIkKX3VAz8F8pgPiNPfrmg74pQNRDz7fluHKqyhrrWb+lZ5zLwvEDHYgvpRUdAAwXi3hYtWbS91LWV/J2nS2MkqxhIeSiX0BqM5DqanHsHZn2lRD5GoqolvCAiD5Iq8AuHit5w80gF7lbHtB2w0PZRgKwNg8+nYsRW0vAKkZz9Bz6ZcteqpsqTLAFNhwSBQlkgFGldeNol4buhB4aQBC8foHHlEaFZXY/x0+oTgMCQApzHJKxVmQANxMhfk+6cM/z5JjJwDg+GsBiF4hB8iryr6SAjMuENSZA9zY/8CBiSADDuDW5g2uWH/uitS5JvLIaFuwW2jGZcAAEjplACZ43IjIaSc/Kl5HWiGmAAk7L272jDNEVJ0JADVYJDyn+DtAdlsqNj5jmzpxjowoEytev+YHKP4OsJ/yyMas/90yJFHNkNzM/2Upml0TMUB2u/N4omtxS1NumkiL12SR8CTVJgMMQE+54Ilf+sg6+XnxGmsiAkjEec44NXib3S1GU7kAxA1TSlQi/AWQ6CmfPTUYaR5zdvJF8VrIlC77jzDxB4Ely4ceDACufyoA0sQB4FjwEsy+fC67955/V7weMujFa3bKitcHHN81+jAqgBr/agWL2IbcAKj+VbTd/ck1RmcEMIwqAT3+Vks2TQYVgOnfQXKj/QYGWc+MQgT1Frx+UDPi+ndsieLebmuNp/mwGfso5x5ycYiTwlamEAC4/h08PT+eRUU1zhRpw2wlQC21UfMHlyD/AkcF0B9lzoAbKqgGoY3QKEoXoUXtVscD+nF8yWxthbjWSO314rgufC4cphmzLVe62YUPi+vKtUc4XzimIGRUZ0bHQpNQos7j3Go8aq2a/a1itWcmt4ERZM8fkS4rZ44hyqugYWuRNdg/I2WwohwuRWMuy4pnQzU0MwDcUYt/Yf3BMmRm8NQyBncAmeHJKfavno82avReDl4pJ+ir/SuGiNzM69a4YQ+m2d9yqDUrgdfxYgnTdo5oO2L4dqQumLlHjP233aARaMVrhzcj7Ceysjnt0HarP/yfr4rX0/9jZ8lO+zYBDd2P5H2dW1S8llIAMsBUvHGaLvWbT1q1FwhikdHafyeArAciwNr/pk61m/MnZyrhiTFIxWtRDyQAtPCWUhdNvPkpbbFdxXrMF0mQ1goEAgBe+GhVwRS+HeXDLVxaYPJB8Xr3P/wW/Xx8zv9Gp2xo8ZpoIgPYDR8CgGnVbOYrwQ7ANJECEP9rAdz86NArgR/HoH9UvGb+7wQ4jeQYvbXY1wHLkOwy2AHYxjMDE8kxfW93Pw//g+I1839DhOVUTrVG+/HZetScKS9JicXrNQsYgI6/OzmXu95KQi8t1FoiB8AyQABs/MNjsz9Q//1BGfqMl2A9lwwWAJv/VVD5/l2vXDweSX2mDCYAj//+yJtWoItGqunS4rUUf/2RN63qqQ6YQ47QZ6EDSPHvn5FAaRDhWc9yyKh4LcafaUngF2/bTYT2wt/WqgwqABv/fSb7zMDptwJoCOAeQ/S8OcD1pQkIGejzQ4npDYSEPdb4Q2/BQrfgoPsUJkSZhVL2xfLP7aVT76pf56KPX5hAnSGWgq9J7gzjrdu1znN5EzrWOnT6e+8f3+0Z7a1jd47qq0vlxeMqDvj0777+nJtk9xevn/4m9L949bowZLAO9c3zznCVSfmnL58PkG7uXWH6v7RiJVli6Z+27FL6rZ37H/COkgFMBAJ5AAAAAElFTkSuQmCC" alt=""></a>
+            <div class="tl-card">
+              <div class="tl-head">
+                <h3>Senior Associate</h3>
+                <span class="tl-date">Apr 2022 – Present</span>
+              </div>
+              <div class="tl-org"><b>MSCI</b> · Cloud adaptation &amp; large-volume data</div>
+              <ul>
+                <li>Designed and migrated microservices/apps to be <b>cloud-agnostic</b> across Azure Cloud Platform and the internal cloud platform.</li>
+                <li>Helped the team automate and improve delivery to production; own identification of NFRs and meeting their SLAs.</li>
+                <li>Building business projects for <b>index creation, storage and distribution</b> at large data volumes.</li>
+                <li>Working on a technical project involving <b>AI</b>, providing data via <b>MCP tools</b> created to serve agentic AI responses.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="job">
-            <h3><span class="org">HSBC</span> — Senior Consultant Specialist / Enterprise Engineer</h3>
-            <div class="meta">Mar 2019 – Apr 2022 · Multi-year cloud &amp; data program</div>
-            <ul>
-              <li>Defined <b>microservices-based architecture</b> around feed management for transaction &amp; position processing and querying.</li>
-              <li>Designed cloud-agnostic microservices structure for <b>Google Cloud Platform</b> and the internal cloud platform.</li>
-              <li>Helped the team adapt <b>SAFe</b> and improve delivering.</li>
-              <li><span class="proj">Post Trade Data Warehouse Platform</span> — component manager for Cash &amp; Position Keeping and Exception Handler; problem analysis and performance improvement; NFRs &amp; SLAs (performance, scalability, recovery, redundancy); enhanced <b>CI/CD</b> to cut build &amp; deployment timelines; built monitoring dashboards for production support.</li>
-              <li><span class="proj">QFII/RQFII</span> — microservices architecture for data flow enabling foreign institutional investors to invest in China, with <b>SWIFT</b> flow integration.</li>
-            </ul>
+          <div class="tl-item">
+            <a class="tl-badge" href="https://www.hsbc.com" target="_blank" rel="noopener" aria-label="HSBC website (opens in new tab)"><svg viewBox="0 0 24 24" fill="#DB0011" aria-hidden="true"><path d="m24 12.007-5.996 5.997V5.996L24 12.007zm-5.996-6.01H6.01l5.996 6.01 5.997-6.01zM0 12.006l6.01 5.997V5.996L0 12.007zm6.01 5.997h11.994l-5.997-5.997-5.996 5.997z"/></svg></a>
+            <div class="tl-card">
+              <div class="tl-head">
+                <h3>Senior Consultant Specialist / Enterprise Engineer</h3>
+                <span class="tl-date">Mar 2019 – Apr 2022</span>
+              </div>
+              <div class="tl-org"><b>HSBC</b> · Multi-year cloud &amp; data program</div>
+              <ul>
+                <li>Defined <b>microservices-based architecture</b> around feed management for transaction &amp; position processing and querying.</li>
+                <li>Designed cloud-agnostic microservices structure for <b>Google Cloud Platform</b> and the internal cloud platform.</li>
+                <li>Helped the team adapt <b>SAFe</b> and improve delivering.</li>
+                <li><span class="proj">Post Trade Data Warehouse Platform</span> — component manager for Cash &amp; Position Keeping and Exception Handler; problem analysis and performance improvement; NFRs &amp; SLAs (performance, scalability, recovery, redundancy); enhanced <b>CI/CD</b> to cut build &amp; deployment timelines; built monitoring dashboards for production support.</li>
+                <li><span class="proj">QFII/RQFII</span> — microservices architecture for data flow enabling foreign institutional investors to invest in China, with <b>SWIFT</b> flow integration.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="job">
-            <h3><span class="org">HSBC</span> — Consultant Specialist</h3>
-            <div class="meta">Oct 2016 – Mar 2019</div>
-            <ul>
-              <li><span class="proj">FRAM Engine</span> — migrated a FLEX GUI product to <b>AngularJS</b>; added analytics features; designed a stress matrix for margin calculation across market sectors; designed microservice architecture to split from a monolith and reduce time-to-production.</li>
-              <li><span class="proj">CRM application (React UI)</span> — designed the CI/CD process and enabled multiple teams; improved performance and insights; created analytics dashboards for application usage.</li>
-              <li><span class="proj">R&amp;D POC</span> — cloud vs on-premise infrastructure cost analysis using Python, BigQuery and AngularJS.</li>
-              <li>Built a tool automating the daily reconciliation process for Operations &amp; Business.</li>
-              <li>🏆 <b>Winner — HSBC GBM Global Hackathon 2019.</b></li>
-            </ul>
+          <div class="tl-item">
+            <a class="tl-badge" href="https://www.hsbc.com" target="_blank" rel="noopener" aria-label="HSBC website (opens in new tab)"><svg viewBox="0 0 24 24" fill="#DB0011" aria-hidden="true"><path d="m24 12.007-5.996 5.997V5.996L24 12.007zm-5.996-6.01H6.01l5.996 6.01 5.997-6.01zM0 12.006l6.01 5.997V5.996L0 12.007zm6.01 5.997h11.994l-5.997-5.997-5.996 5.997z"/></svg></a>
+            <div class="tl-card">
+              <div class="tl-head">
+                <h3>Consultant Specialist</h3>
+                <span class="tl-date">Oct 2016 – Mar 2019</span>
+              </div>
+              <div class="tl-org"><b>HSBC</b></div>
+              <ul>
+                <li><span class="proj">FRAM Engine</span> — migrated a FLEX GUI product to <b>AngularJS</b>; added analytics features; designed a stress matrix for margin calculation across market sectors; designed microservice architecture to split from a monolith and reduce time-to-production.</li>
+                <li><span class="proj">CRM application (React UI)</span> — designed the CI/CD process and enabled multiple teams; improved performance and insights; created analytics dashboards for application usage.</li>
+                <li><span class="proj">R&amp;D POC</span> — cloud vs on-premise infrastructure cost analysis using Python, BigQuery and AngularJS.</li>
+                <li>Built a tool automating the daily reconciliation process for Operations &amp; Business.</li>
+                <li>🏆 <b>Winner — HSBC GBM Global Hackathon 2019.</b></li>
+              </ul>
+            </div>
           </div>
 
-          <div class="job">
-            <h3><span class="org">FIS (a.k.a. SunGard)</span> — Senior Engineer</h3>
-            <div class="meta">Sep 2013 – Oct 2016 · Real-time trading</div>
-            <ul>
-              <li>Designed and developed a <b>next-generation pluggable components</b> framework (AngularJS, HTML5, Spring MVC, Java) — stock tickers, watchlists, stock charts for client sites.</li>
-              <li>Built <b>Component Studio</b> — drag-and-drop on-the-fly component creation (e.g., stock charts); provided a live demo-able version.</li>
-              <li>Delivered business requirements &amp; improvements using Struts/Spring, Hibernate and MySQL.</li>
-              <li>Participated in the organization-level <b>Codeathon Global Coders Cup</b>.</li>
-            </ul>
+          <div class="tl-item">
+            <a class="tl-badge" href="https://www.fisglobal.com" target="_blank" rel="noopener" aria-label="FIS website (opens in new tab)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAHVQTFRFS80+g9169PzzsOmr////eNpupeafS80+S80+0vPP3fbbVtBKZtVbbdZiVNBIj+CGYtNWx+/DmuOSnOSVUM5DX9NU6fnnvOy30vPO2/XYb9dlWdFNXdJRZNRZt+uyj+CHgdx4Tc5Ak+GLiN5/WdFMa9Zgfdtz0X58ZgAAAAh0Uk5TgP///////0DdL3/1AAAArUlEQVQ4y+3S2Q6DIBAFUIHBDrjg3r12//9PLJSxwca0TZ+9b15OZMYYLaJvwc+ZQQCaHPMdti2mKWbFBEg3+fF8FQdcrzJQE2C7P93uzaXHuk7K6p8ZpFA+ErFktqjUq3DAAGj/bA/dDAI6NRQWFKCDyR3genRFDEz6DEBzahICMfhIAhmngjMPkrc3IBXM3vUE4VqjD9XxaWBoBw7CAbkMgbCryphi5p/2Z/AAt/ofJjv/O+EAAAAASUVORK5CYII=" alt=""></a>
+            <div class="tl-card">
+              <div class="tl-head">
+                <h3>Senior Engineer</h3>
+                <span class="tl-date">Sep 2013 – Oct 2016</span>
+              </div>
+              <div class="tl-org"><b>FIS (a.k.a. SunGard)</b> · Real-time trading</div>
+              <ul>
+                <li>Designed and developed a <b>next-generation pluggable components</b> framework (AngularJS, HTML5, Spring MVC, Java) — stock tickers, watchlists, stock charts for client sites.</li>
+                <li>Built <b>Component Studio</b> — drag-and-drop on-the-fly component creation (e.g., stock charts); provided a live demo-able version.</li>
+                <li>Delivered business requirements &amp; improvements using Struts/Spring, Hibernate and MySQL.</li>
+                <li>Participated in the organization-level <b>Codeathon Global Coders Cup</b>.</li>
+              </ul>
+            </div>
           </div>
 
-          <div class="job">
-            <h3><span class="org">Capgemini</span> — Associate Consultant / Sr. Software Engineer / Software Engineer</h3>
-            <div class="meta">Mar 2011 – Sep 2013 · Financial services client</div>
-            <ul>
-              <li>Contributed to <b>4 applications brought to PCI compliance</b>, re-designed with HTML5 layouts.</li>
-              <li>R&amp;D prototype as baseline for Flex chart migration to <b>HighCharts</b>.</li>
-              <li>Packed common functionality (login, logout, password/ID recovery, email) into a shared module to boost productivity.</li>
-              <li><b>Client Relationship Management</b> — user boarding &amp; authorization using Struts, LDAP, Spring; single sign-on integration between two applications.</li>
-              <li>Migrated a declining <b>ColdFusion application to J2EE</b> (Java, Spring, Hibernate).</li>
-              <li>POC: PDF compare tool to improve testing efficiency for bulk reports.</li>
-            </ul>
+          <div class="tl-item">
+            <a class="tl-badge" href="https://www.capgemini.com" target="_blank" rel="noopener" aria-label="Capgemini website (opens in new tab)"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAMAAAD04JH5AAAAHlBMVEVHcEwAWKsAWKwAVa4AWKsAWKsAWKsAWKsAWKsAWKs5j0nBAAAACXRSTlMA5SIPPslkhaTc5eWsAAAFLUlEQVR4nO2bi3bkIAiGBzWaef8XXn7U3KMmanLaLe3Z087OyFcURCSfz5/8yZ/8dNELeQXAWesGFseiWJ4HYBmIaHwZYBjdCIDnp2EG8BZ4jIDXnHLj6L5roZHlkakIAOMG4Ps0wJkFOs8EtCtlxgMLDPyaYekaF6AAvk9foi0Av0D4P2us6UYgALRXPkGwV1iWrgCUB+hqAZuxAHWxwJnrnXHwWwfd0iUvAsAjXgWgANBmJnTC91MWUMY0IdBYVJRa+mcQLKbFNASAi+q9SxplqgFgAUffuwA1FtA8/YoXHwvdIJCgVLM3xIV3Y/pniMFD3ALgRWxGXkh3lXuCL2FzugfAflQLQDUAMgXDWGkB3htuTIG2ztkqxRuRROUSAMuvAyjXzr7PU7BNOqukOElBWl3r+0fC4aAsKvqVX+n7R0LfUgCtegBQMUBIu1sDFFkA8y/Km87+LBg7pV/SntaLbymUARAL9ATIWcBPwVsWgPv1VB7l9NDyFICz7gxAv2uB3JmvlSC/3AFM/t9DSM6rU06LRFVtk9Su7kezxF8fBaBoghhe+YdDgF7zD928FSctoK8cu0tFzoU+DfPK+JATc42tJ/QAoAiwtTQA3AMA3xSAXQUjNs2Vc3+RkBQopGao5isF6DfOG2AC0AZH76bafbCBYilmo6boZYil3OUabJ5+BwD5C+N9Al6LBNtasq9+PAAQp+UIoGn+D0WYZM5t9ejclN4jHPFsxFryDIB6Xkv98DIVK2qb4Bai4mAWxavmKXjY7XRiXDkt9wMYBQDjnrn26riuq8//G8EU+HHPAabKGS8G09IDML8YNxdZJScIAKoxAElox+r/KQBNpwBhF0G/eArk9qOdflndSG4LapokB1X/5nYAPCiPWDQmPMF0ADDKlo3ZzQKqcHNrbwHZA3hdy5ViAYBEw9YAiO+F6f0vBYBvF54v2gOosAAL3+43pP8doN0U+PPeVQAORDgotABAF42+kF35zUh/WgEQ8kCkd6Un7Gk3bGWBnwtw5UOpwRABL5ywKJ6cWgO40oF6ARS79BJAo35TAyB54DUL0LJaKmf4Cv1yK4pEtLTOuK0T6srbMYq341cAVvWhhgDFLrgGuLB6DwYjqQNJndGXYnKfQY1gVSSsKVLiJKzmHpMhV+w6qpzJ8ew2gHcnmUYKnZWp96NEsus3rAGwe4CsBXb9hnJAvW8BSUTZrV3JFEjecHR3iBevKoeyuKHF8eERlgPD1iWl95gpd4onADMNcgsgFuI9gN0BkG9+Pu+wuwFAM4A+AlhNKf+aBNCXLyz4/I0Fhw8vjvgSlvnLou60uCiRxZHuMeSVGLqliiBCLVBvr/r9KtfyLZXpGKV8fTjdvyAZclm3lPSS68/urlFKoVFRLI8Xd1FZW1TZ8BbwWfDurnHYA5S3/pfeG2JO44JCp9XyM7gc8j3m+roFNO50TLppceoZDn8dHWzBh/G+VOKVyinAOA8uAAcWC8Xoe229WYBQbi8BuGUBHVt4jvXTxgKHsYNiD+EtgoUlEDhcEA7jdlXj94svmYJJ1bSikXENwASLXUwrk+81aAsACyyaU0MA6mgBXgyyry4kPkMCD0TAz/WXS8NKzXMG4a5x+SiT/Ct7RkY5IiXKtreVp6CyBxnyh8/dFf1TANhRuwNkLiP6AKhEi6/Me0w6ej3gIr7/JoDJA7i+FgjpFx1IfOSvK0DIMfSU65mQ8S1jRR/NGw4JT9PX888YRivEZPcVAB1z7zcsIBCvaP2TDvIPy20zIENZJVoAAAAASUVORK5CYII=" alt=""></a>
+            <div class="tl-card">
+              <div class="tl-head">
+                <h3>Associate Consultant / Sr. Software Engineer / Software Engineer</h3>
+                <span class="tl-date">Mar 2011 – Sep 2013</span>
+              </div>
+              <div class="tl-org"><b>Capgemini</b> · Financial services client</div>
+              <ul>
+                <li>Contributed to <b>4 applications brought to PCI compliance</b>, re-designed with HTML5 layouts.</li>
+                <li>R&amp;D prototype as baseline for Flex chart migration to <b>HighCharts</b>.</li>
+                <li>Packed common functionality (login, logout, password/ID recovery, email) into a shared module to boost productivity.</li>
+                <li><b>Client Relationship Management</b> — user boarding &amp; authorization using Struts, LDAP, Spring; single sign-on integration between two applications.</li>
+                <li>Migrated a declining <b>ColdFusion application to J2EE</b> (Java, Spring, Hibernate).</li>
+                <li>POC: PDF compare tool to improve testing efficiency for bulk reports.</li>
+              </ul>
+            </div>
           </div>
 
         </div>
       </section>
 
-      <section>
+      <section class="reveal">
         <h2>Education &amp; Other Experience</h2>
         <div class="card">
           <div class="job">
@@ -249,53 +462,72 @@
 
     <!-- ================= SIDE COLUMN ================= -->
     <div>
-      <section>
+      <section class="reveal">
         <h2>Skills</h2>
         <div class="card">
           <div class="skillgroup">
             <h4>Core</h4>
             <div class="chips">
-              <span class="chip">Java</span><span class="chip">Spring MVC</span>
-              <span class="chip">Microservices</span><span class="chip">AngularJS</span>
-              <span class="chip">ReactJS</span><span class="chip">RequireJS</span>
-              <span class="chip">HTML5</span><span class="chip">Maven</span>
-              <span class="chip">J2EE / Tomcat</span><span class="chip">PL/SQL</span>
-              <span class="chip">Oracle</span><span class="chip">PostgreSQL</span>
-              <span class="chip">JUnit</span>
+              <span class="chip"><i class="devicon-java-plain colored"></i>Java</span>
+              <span class="chip"><i class="devicon-spring-plain colored"></i>Spring MVC</span>
+              <span class="chip">Microservices</span>
+              <span class="chip"><i class="devicon-angularjs-plain colored"></i>AngularJS</span>
+              <span class="chip"><i class="devicon-react-plain colored"></i>ReactJS</span>
+              <span class="chip">RequireJS</span>
+              <span class="chip"><i class="devicon-html5-plain colored"></i>HTML5</span>
+              <span class="chip"><i class="devicon-maven-plain colored"></i>Maven</span>
+              <span class="chip"><i class="devicon-tomcat-line"></i>J2EE / Tomcat</span>
+              <span class="chip">PL/SQL</span>
+              <span class="chip"><i class="devicon-oracle-plain colored"></i>Oracle</span>
+              <span class="chip"><i class="devicon-postgresql-plain colored"></i>PostgreSQL</span>
+              <span class="chip"><i class="devicon-junit-plain colored"></i>JUnit</span>
             </div>
           </div>
           <div class="skillgroup">
             <h4>Cloud &amp; DevOps</h4>
             <div class="chips">
-              <span class="chip warm">GCP</span><span class="chip warm">Azure DevOps</span>
-              <span class="chip warm">AWS</span><span class="chip warm">Terraform</span>
-              <span class="chip warm">Ansible</span><span class="chip warm">Vagrant</span>
-              <span class="chip warm">Docker</span><span class="chip warm">BigQuery</span>
+              <span class="chip warm"><i class="devicon-googlecloud-plain colored"></i>GCP</span>
+              <span class="chip warm"><i class="devicon-azuredevops-plain colored"></i>Azure DevOps</span>
+              <span class="chip warm"><svg viewBox="0 0 24 24" fill="#FF9900" aria-hidden="true"><path d="M6.763 10.036c0 .296.032.535.088.71.064.176.144.368.256.576.04.063.056.127.056.183 0 .08-.048.16-.152.24l-.503.335a.383.383 0 0 1-.208.072c-.08 0-.16-.04-.239-.112a2.47 2.47 0 0 1-.287-.375 6.18 6.18 0 0 1-.248-.471c-.622.734-1.405 1.101-2.347 1.101-.67 0-1.205-.191-1.596-.574-.391-.384-.59-.894-.59-1.533 0-.678.239-1.23.726-1.644.487-.415 1.133-.623 1.955-.623.272 0 .551.024.846.064.296.04.6.104.918.176v-.583c0-.607-.127-1.03-.375-1.277-.255-.248-.686-.367-1.3-.367-.28 0-.568.031-.863.103-.295.072-.583.16-.862.272a2.287 2.287 0 0 1-.28.104.488.488 0 0 1-.127.023c-.112 0-.168-.08-.168-.247v-.391c0-.128.016-.224.056-.28a.597.597 0 0 1 .224-.167c.279-.144.614-.264 1.005-.36a4.84 4.84 0 0 1 1.246-.151c.95 0 1.644.216 2.091.647.439.43.662 1.085.662 1.963v2.586zm-3.24 1.214c.263 0 .534-.048.822-.144.287-.096.543-.271.758-.51.128-.152.224-.32.272-.512.047-.191.08-.423.08-.694v-.335a6.66 6.66 0 0 0-.735-.136 6.02 6.02 0 0 0-.75-.048c-.535 0-.926.104-1.19.32-.263.215-.39.518-.39.917 0 .375.095.655.295.846.191.2.47.296.838.296zm6.41.862c-.144 0-.24-.024-.304-.08-.064-.048-.12-.16-.168-.311L7.586 5.55a1.398 1.398 0 0 1-.072-.32c0-.128.064-.2.191-.2h.783c.151 0 .255.025.31.08.065.048.113.16.16.312l1.342 5.284 1.245-5.284c.04-.16.088-.264.151-.312a.549.549 0 0 1 .32-.08h.638c.152 0 .256.025.32.08.063.048.12.16.151.312l1.261 5.348 1.381-5.348c.048-.16.104-.264.16-.312a.52.52 0 0 1 .311-.08h.743c.127 0 .2.065.2.2 0 .04-.009.08-.017.128a1.137 1.137 0 0 1-.056.2l-1.923 6.17c-.048.16-.104.263-.168.311a.51.51 0 0 1-.303.08h-.687c-.151 0-.255-.024-.32-.08-.063-.056-.119-.16-.15-.32l-1.238-5.148-1.23 5.14c-.04.16-.087.264-.15.32-.065.056-.177.08-.32.08zm10.256.215c-.415 0-.83-.048-1.229-.143-.399-.096-.71-.2-.918-.32-.128-.071-.215-.151-.247-.223a.563.563 0 0 1-.048-.224v-.407c0-.167.064-.247.183-.247.048 0 .096.008.144.024.048.016.12.048.2.08.271.12.566.215.878.279.319.064.63.096.95.096.502 0 .894-.088 1.165-.264a.86.86 0 0 0 .415-.758.777.777 0 0 0-.215-.559c-.144-.151-.416-.287-.807-.415l-1.157-.36c-.583-.183-1.014-.454-1.277-.813a1.902 1.902 0 0 1-.4-1.158c0-.335.073-.63.216-.886.144-.255.335-.479.575-.654.24-.184.51-.32.83-.415.32-.096.655-.136 1.006-.136.175 0 .359.008.535.032.183.024.35.056.518.088.16.04.312.08.455.127.144.048.256.096.336.144a.69.69 0 0 1 .24.2.43.43 0 0 1 .071.263v.375c0 .168-.064.256-.184.256a.83.83 0 0 1-.303-.096 3.652 3.652 0 0 0-1.532-.311c-.455 0-.815.071-1.062.223-.248.152-.375.383-.375.71 0 .224.08.416.24.567.159.152.454.304.877.44l1.134.358c.574.184.99.44 1.237.767.247.327.367.702.367 1.117 0 .343-.072.655-.207.926-.144.272-.336.511-.583.703-.248.2-.543.343-.886.447-.36.111-.734.167-1.142.167zM21.698 16.207c-2.626 1.94-6.442 2.969-9.722 2.969-4.598 0-8.74-1.7-11.87-4.526-.247-.223-.024-.527.272-.351 3.384 1.963 7.559 3.153 11.877 3.153 2.914 0 6.114-.607 9.06-1.852.439-.2.814.287.383.607zM22.792 14.961c-.336-.43-2.22-.207-3.074-.103-.255.032-.295-.192-.063-.36 1.5-1.053 3.967-.75 4.254-.399.287.36-.08 2.826-1.485 4.007-.215.184-.423.088-.327-.151.32-.79 1.03-2.57.695-2.994z"/></svg>AWS</span>
+              <span class="chip warm"><i class="devicon-terraform-plain colored"></i>Terraform</span>
+              <span class="chip warm"><i class="devicon-ansible-plain colored"></i>Ansible</span>
+              <span class="chip warm"><i class="devicon-vagrant-plain colored"></i>Vagrant</span>
+              <span class="chip warm"><i class="devicon-docker-plain colored"></i>Docker</span>
+              <span class="chip warm">BigQuery</span>
               <span class="chip warm">CI/CD</span>
             </div>
           </div>
           <div class="skillgroup">
             <h4>Data &amp; Middleware</h4>
             <div class="chips">
-              <span class="chip">Cassandra</span><span class="chip">Ignite</span>
-              <span class="chip">Hazelcast</span><span class="chip">MongoDB</span>
-              <span class="chip">MySQL</span><span class="chip">Hibernate</span>
-              <span class="chip">JMS</span><span class="chip">Python</span>
+              <span class="chip"><i class="devicon-cassandra-plain colored"></i>Cassandra</span>
+              <span class="chip">Ignite</span>
+              <span class="chip">Hazelcast</span>
+              <span class="chip"><i class="devicon-mongodb-plain colored"></i>MongoDB</span>
+              <span class="chip"><i class="devicon-mysql-plain colored"></i>MySQL</span>
+              <span class="chip"><i class="devicon-hibernate-plain colored"></i>Hibernate</span>
+              <span class="chip">JMS</span>
+              <span class="chip"><i class="devicon-python-plain colored"></i>Python</span>
             </div>
           </div>
           <div class="skillgroup">
             <h4>Also</h4>
             <div class="chips">
-              <span class="chip">Struts</span><span class="chip">JBOSS</span>
-              <span class="chip">IBM WebSphere</span><span class="chip">jQuery</span>
-              <span class="chip">Guava</span><span class="chip">TestNG</span>
-              <span class="chip">Cucumber</span><span class="chip">IntelliJ / Eclipse</span>
+              <span class="chip">Struts</span>
+              <span class="chip">JBOSS</span>
+              <span class="chip">IBM WebSphere</span>
+              <span class="chip"><i class="devicon-jquery-plain colored"></i>jQuery</span>
+              <span class="chip">Guava</span>
+              <span class="chip">TestNG</span>
+              <span class="chip"><svg viewBox="0 0 24 24" fill="#23D96C" aria-hidden="true"><path d="M12.16 0C7.523-.03 3.223 3.007 1.886 7.715.241 13.51 3.746 19.51 9.601 20.925V24l.626-.094c6.715-1.008 11.876-6.254 12.271-12.472.258-4.041-1.795-8.064-5.108-10.01a9.62 9.62 0 0 0-1.999-.895A10.606 10.606 0 0 0 12.16 0zm-.084 1.087h.013c1.011 0 2.015.161 2.976.477a8.511 8.511 0 0 1 1.769.792c2.97 1.744 4.809 5.363 4.576 9.008-.35 5.52-4.816 10.208-10.72 11.36V20.04l-.44-.085a9.518 9.518 0 0 1 1.826-18.868zm2.042 4.306a.958.958 0 0 0-.843.333 3.83 3.83 0 0 0-.366.632c-.321.743-.436 1.803.043 2.385l-.001.003a3.08 3.08 0 0 0 1.918-1.641 1.68 1.68 0 0 0 .165-.698.996.996 0 0 0-.916-1.014zm-4.061.092a1.014 1.014 0 0 0-.926.982c.01.241.07.478.18.694a3.282 3.282 0 0 0 2.062 1.6c.413-.593.216-1.65-.118-2.386a2.17 2.17 0 0 0-.377-.574.934.934 0 0 0-.821-.316zM7.628 8c-.858.035-1.2 1.126-.516 1.645.198.146.41.273.632.38a3 3 0 0 0 2.53-.07A3.17 3.17 0 0 0 8.54 8.167 1.993 1.993 0 0 0 7.628 8zm7.762 3.216a3.32 3.32 0 0 0-1.228.296 3.087 3.087 0 0 0 1.718 1.755c.236.105.49.161.747.166a.933.933 0 0 0 .681-1.663c-.659-.46-1.105-.575-1.918-.554zm-5.85.03c-.297-.012-.635.01-.983.026-.559 0-1.228.278-1.494.565-.695.61-.188 1.751.73 1.644a1.71 1.71 0 0 0 .747-.167c.744-.322 1.628-1.202 1.734-1.89-.182-.12-.438-.165-.735-.178zm2.086 1.214c-.863.32-1.56.975-1.93 1.817a1.601 1.601 0 0 0-.167.681c-.02.908 1.091 1.361 1.711.698.14-.199.262-.41.362-.632.322-.69.449-1.928.024-2.564zm1.497.173a2.792 2.792 0 0 0-.116 2.442c.089.211.21.408.362.58.577.627 1.81.186 1.763-.63a1.62 1.62 0 0 0-.167-.697 3.043 3.043 0 0 0-1.842-1.695z"/></svg>Cucumber</span>
+              <span class="chip"><i class="devicon-intellij-plain colored"></i>IntelliJ</span>
+              <span class="chip"><i class="devicon-eclipse-plain colored"></i>Eclipse</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section>
+      <section class="reveal">
         <h2>Certifications</h2>
         <div class="card">
           <ul class="plain cert">
@@ -307,7 +539,7 @@
         </div>
       </section>
 
-      <section>
+      <section class="reveal">
         <h2>Awards</h2>
         <div class="card">
           <ul class="plain award">
@@ -320,7 +552,7 @@
         </div>
       </section>
 
-      <section>
+      <section class="reveal">
         <h2>Side Project</h2>
         <div class="card projcard">
           <div class="emoji">🎮</div>
@@ -334,9 +566,86 @@
     </div>
   </div>
 
-  <footer>
-    References available on request · Built as a single HTML file — no frameworks, no network calls.
+  <footer class="reveal">
+    References available on request · Made with <span class="heart">♥</span> as a single HTML file — skill logos load from CDN when online; the page works fully offline.
   </footer>
 </div>
+
+<script>
+(function(){
+  'use strict';
+  var root=document.documentElement;
+  var btn=document.getElementById('theme-toggle');
+  var mq=window.matchMedia('(prefers-color-scheme: dark)');
+  var mode='auto';
+  // guarded storage (repo pattern): never let a storage failure kill the script
+  try{ var s=localStorage.getItem('rd-theme'); if(s==='auto'||s==='light'||s==='dark') mode=s; }catch(e){}
+
+  var icons={auto:'🌗',light:'☀️',dark:'🌙'};
+  var labels={auto:'system',light:'light',dark:'dark'};
+
+  function apply(){
+    var eff=(mode==='auto')?(mq.matches?'dark':'light'):mode;
+    root.setAttribute('data-theme',eff);
+    btn.textContent=icons[mode];
+    btn.title='Theme: '+labels[mode]+' — click to change';
+    btn.setAttribute('aria-label','Theme: '+labels[mode]+'. Click to change.');
+  }
+  btn.addEventListener('click',function(){
+    mode=(mode==='auto')?'light':(mode==='light')?'dark':'auto';
+    try{ localStorage.setItem('rd-theme',mode); }catch(e){}
+    apply();
+  });
+  if(mq.addEventListener){ mq.addEventListener('change',apply); }
+  else if(mq.addListener){ mq.addListener(apply); }
+  apply();
+
+  // scroll-reveal (respects prefers-reduced-motion via CSS)
+  var revealEls=document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); }
+      });
+    },{threshold:0.08});
+    revealEls.forEach(function(el){ io.observe(el); });
+  }else{
+    revealEls.forEach(function(el){ el.classList.add('visible'); });
+  }
+
+  // timeline milestone animation: spine fills with scroll, badges pop in on entry
+  var tl=document.querySelector('.timeline');
+  var fill=document.getElementById('tl-fill');
+  var tlItems=document.querySelectorAll('.tl-item');
+  var reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(tl&&fill&&tlItems.length){
+    if(reduceMotion||!('IntersectionObserver' in window)){
+      tlItems.forEach(function(el){ el.classList.add('active'); });
+      fill.style.height='100%';
+    }else{
+      var tlIO=new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if(en.isIntersecting){ en.target.classList.add('active'); tlIO.unobserve(en.target); }
+        });
+      },{threshold:0.25});
+      tlItems.forEach(function(el){ tlIO.observe(el); });
+      var ticking=false;
+      var updateFill=function(){
+        ticking=false;
+        var r=tl.getBoundingClientRect();
+        var vh=window.innerHeight||document.documentElement.clientHeight;
+        var p=(vh*0.8-r.top)/(r.height||1);
+        p=Math.max(0,Math.min(1,p));
+        fill.style.height=(p*100)+'%';
+      };
+      window.addEventListener('scroll',function(){
+        if(!ticking){ ticking=true; window.requestAnimationFrame(updateFill); }
+      },{passive:true});
+      window.addEventListener('resize',updateFill);
+      updateFill();
+    }
+  }
+})();
+</script>
 </body>
 </html>
